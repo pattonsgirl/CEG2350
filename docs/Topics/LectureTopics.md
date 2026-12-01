@@ -542,6 +542,10 @@ Day 23:
 - Key examples: ssh, apache2 / nginx (web serving services)
     - installing apache2 in ubuntu installs dependencies, the program(s), the configuration files, service files, and enables and starts the service
     - apache configuration files set which port to listen on, where the site's files are, etc.
+- Ports
+    - 65,535 ports available - 0 through 1,028 usually have an intended service that listens
+        - *intended* is the keyword here.  You can usually manipulate application configuration files to listen / bind to any port
+        - Wiki - well known ports and the services using them: https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers
 
 
 Day 24:
@@ -580,7 +584,7 @@ Day 24:
         - Side bar: zip codes are critical to determining which buildings the letter routes to in transit: https://www.youtube.com/watch?v=1K5oDtVAYzk
     - Internet Protocol will require these same concepts: https://www.rfc-editor.org/info/rfc791/
 
-Day 25:
+Day 25 & 26:
 
 - Networking - the Stuff in the Middle
 - Everything is connected
@@ -600,19 +604,63 @@ Day 25:
     - Radio Waves (RF)
         - Propagate through the air (used by Wi-Fi, Bluetooth, and cellular/broadcast systems)
 - Network interfaces - need an interface that will communicate on given medium / media
+> Most laptops are going to have a wifi NIC.  Most devices are configured to use IPv4. You select a WiFi SSID (Service Set Identifier)
+- Everything must follow the rules of the defined protocol
+    - RFC list and titles: https://en.wikipedia.org/wiki/List_of_RFCs
+    - Internet Engineering Task Force: https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force
+- IPv4 vs IPv6
+    - Internet Protocols describe communication requirements - Protocol version, packet length, source IP, destination IP, checksum, next-level protocol (HTTP / 80, HTTPS / 443, SSH / 22)
+    - IPv6 
+        - RFC: https://datatracker.ietf.org/doc/html/rfc8200
+        - Packet composition: https://en.wikipedia.org/wiki/IPv6_packet
+    - IPv4 
+        - RFC: https://www.rfc-editor.org/info/rfc791/
+        - Packet composition: https://en.wikipedia.org/wiki/IPv4#/media/File:IPv4_Packet-en.svg
+    - Why are we still mostly using IPv4?
+        - Workarounds kept IPv4 alive: Technologies like Network Address Translation (NAT)
+        - No direct IPv4 compatibility: IPv6 (128-bit) and IPv4 (32-bit) do not speak to each other directly, so organizations need translation or tunneling layers until everything supports IPv6
+        - High cost and complexity: Upgrading routers, firewalls, and internal networks—and running both IPv4 and IPv6 ("dual-stack") during a transition—takes money, time, and specialized skills.
+- Subnets & address blocks
+    - IPv4 address blocks are already parsed out: https://en.wikipedia.org/wiki/List_of_assigned_/8_IPv4_address_blocks
+    - There are specific reservations for private subnets: https://en.wikipedia.org/wiki/Private_network
+> To communicate with IPv4, you need info to construct a packet
+1. Connect to a wifi network
+    - You get the following from a DHCP (Dynamic Host Control Protocol) server:
+        - a lease time 
+        - a private IPv4 address
+        - a subnet mask of neighboring IPs (who you can talk to without a gateway)
+        - a gateway address (where traffic goes if not in your network)
+        - a DNS server address (query to translate domain names to IP addresses)
+2. Open client application to make a request - let's say `https://pilot.wright.edu`
+    - next level protocol = HTTPS = 443. 
+    - Source address = your private IP
+    - Destination address determined from DNS query
+        - See this step with `nslookup pilot.wright.edu`
+    - Destination address will be outside local subnet - ROUTE TABLE TIME!
+    - Request is sent to gateway address
+    - Usually network hops occur to get to destination
+        - See this step with `traceroute pilot.wright.edu`
+        - Network Address Translation (NAT) converts source IP with needed IP to keep communicating on different network scales
+            - local to Wright State, on networks maintained by ISPs, then to the network the server is hosted on
+            - this role is usually delegated to Border Gateways
+3. Server gets request on next-level protocol port
 
-
-
-Day 26:
-
-- Networking - The Stuff in the Middle Part 2
 
 Day 27: 
 
 - Networking - How do you protect it?
+- https://www.youtube.com/shorts/AZzSgtLz5rs
+- Security concepts
+    - Firewalls
 
+- Networking - Immersion Resources
+    - Network Chuck: https://www.youtube.com/@NetworkChuck
 - Networking - Troubleshooting / Testing
     - Speed Test: https://www.speedtest.net/
         - Speed upload / download.  Useful for measuring if if things are "slow" and you want to check if it's the app or the whole network
     - DownDetector: https://downdetector.com/
         - open spot for reporting a service is having an issue.  Anyone can make a report - not the most reliable, but good spot to check if others are having troubles
+
+Day 28:
+
+- Final Exam review?

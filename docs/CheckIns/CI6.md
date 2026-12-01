@@ -56,18 +56,18 @@ Host ceg-kay
 ```
 
 
-9. Given the `ip a` output below from an AWS instance, what is the subnet mask, and why does the instance's public IP (`54.210.33.12`) not appear anywhere in the output?
+8. Given the `ip a` output below from an AWS instance, what is the subnet mask, and why does the instance's public IP (`54.210.33.12`) not appear anywhere in the output?
 ```
 2: ens5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc mq state UP group default qlen 1000
     link/ether 0a:1b:2c:3d:4e:5f brd ff:ff:ff:ff:ff:ff
     inet 172.31.22.45/20 metric 100 brd 172.31.31.255 scope global dynamic ens5
 ```
 
-10. A student's home public IP is `74.83.12.9`. For the SSH rule, they enter `74.83.12.9/16` as the source. Their `ssh` works, so what is wrong with the rule, and what should it be?
+9. A student's home public IP is `74.83.12.9`. For the SSH rule, they enter `74.83.12.9/16` as the source. Their `ssh` works, so what is wrong with the rule, and what should it be?
 
-11. After updating the Security Group, a student can `ssh` to their instance from home and from campus. At a coffee shop, `ssh` hangs and eventually prints `Connection timed out`. Why, and why does it time out instead of saying `Connection refused`?
+10. After updating the Security Group, a student can `ssh` to their instance from home and from campus. At a coffee shop, `ssh` hangs and eventually prints `Connection timed out`. Why, and why does it time out instead of saying `Connection refused`?
 
-12. From a phone hotspot, a student runs the commands below against their instance. Is the server down? Explain using the Lab 12 Security Group rules.
+11. From a phone hotspot, a student runs the commands below against their instance. Is the server down? Explain using the outputs below.
 ```
 $ ping -c 4 54.210.33.12
 4 packets transmitted, 0 received, 100% packet loss
@@ -76,6 +76,6 @@ $ curl http://54.210.33.12
 <html> ...
 ```
 
-15. While running `tcpdump` against `wttr.in`, a student can read the weather report in the packets from `curl http://wttr.in`, but the packets from `curl https://wttr.in` are unreadable. Why?
+12. While running `tcpdump` against `wttr.in`, a student can read the weather report in the packets from `curl http://wttr.in`, but the packets from `curl https://wttr.in` are unreadable. Why?
 
-16. `nslookup ipinfo.io` returns `34.117.59.81`, but `nslookup 34.117.59.81` does not return `ipinfo.io`. Why can a forward lookup and a reverse lookup of the "same" server give different answers?
+13. `nslookup ipinfo.io` returns `34.117.59.81`, but `nslookup 34.117.59.81` does not return `ipinfo.io`. Why can a forward lookup and a reverse lookup of the "same" server give different answers?
