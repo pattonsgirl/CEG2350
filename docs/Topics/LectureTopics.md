@@ -644,22 +644,57 @@ Day 25 & 26:
             - local to Wright State, on networks maintained by ISPs, then to the network the server is hosted on
             - this role is usually delegated to Border Gateways
 3. Server gets request on next-level protocol port
+    - Application listening on port processes request - in this case, for `pilot.wright.edu` - "fetch the homepage of Pilot"
+    - Application returns content to source address
+> Most networking apps are going to use one of three protocols - TCP, UDP, or ICMP
+- TCP (Transmission Control Protocol) prioritizes reliable, ordered delivery over a connection
+    - HTTP, HTTPS, SSH, SFTP - where accuracy and completeness matter
+- UDP (User Datagram Protocol) prioritizes low latency and speed without delivery guarantees
+    - Live video/audio streaming, online gaming, VoIP calls, and DNS queries where low delay matters more than losing occasional packets
+- ICMP (Internet Message Control Protocol) network-layer protocol in the Internet protocol suite that network devices use to send error messages and operational status updates
 
 
 Day 27: 
 
 - Networking - How do you protect it?
-- https://www.youtube.com/shorts/AZzSgtLz5rs
-- Security concepts
-    - Firewalls
+    - https://www.youtube.com/shorts/AZzSgtLz5rs
+- Firewalls can be virtual or physical devices (or configured on individual systems)
 
+- How do websites get "known"
+    1. Build a website (content)
+    2. Pick an application server (Apache / Nginx / etc)
+    3. Assign the server a public IP
+    4. Purchase / lease a domain name
+        - Top level domains: https://en.wikipedia.org/wiki/List_of_internet_top-level_domains / https://en.wikipedia.org/wiki/List_of_English-language_generic_internet_top-level_domains
+    5. Associate the domain name with the public IP of the server
+    6. Use a Certificate Authority to get a digital certificate for your domain name
+        - https://www.digicert.com/blog/what-is-a-certificate-authority
+    7. On server, add the certificate private / public files; configure application to use HTTPS & digital certificates
+    8. When client browser connect to server, server sends *public* certificate
+    9. Browser contacts certificate authority to validate
+    10. Client generates a session key and encrypts it using the public key
+    11. The server receives the encrypted session key and decrypts it with the private key
+    12. Now that both the client and the server hold the same session key (symmetric encryption), the encrypted data is transmitted in a secure bi-directional channel
+    - TLDR How HTTPS works: https://bytebytego.com/guides/how-does-https-work/
 - Networking - Immersion Resources
     - Network Chuck: https://www.youtube.com/@NetworkChuck
 - Networking - Troubleshooting / Testing
+    - What is my ip: https://www.whatismyip.com/
+        - Your device shows its private IP — the address your router assigned it inside your own network, usually starting 192.168. or 10.0. Websites never see that one. They see your public IP, the single address your ISP assigns to your whole connection, which every device in your home shares.
+        - Your router translates between the two, so a phone, laptop, and TV can all browse at once while appearing externally as one address. Neither address is wrong; they answer different questions. Use the private address to reach a device on your own network, and the public one for anything outside it.
+    - ICMP Internet Message Control Protocol - does not use TCP / UDP ports
+        - network-layer protocol in the Internet protocol suite that network devices use to send error messages and operational status updates.
+        - `ping` - ping utility to test host reachability and measure round-trip latency
+        - destination unreachable / time exceeded
+        - ICMP should be "protected" to secure against attacks: https://www.cloudflare.com/learning/ddos/glossary/internet-control-message-protocol-icmp/
     - Speed Test: https://www.speedtest.net/
         - Speed upload / download.  Useful for measuring if if things are "slow" and you want to check if it's the app or the whole network
     - DownDetector: https://downdetector.com/
         - open spot for reporting a service is having an issue.  Anyone can make a report - not the most reliable, but good spot to check if others are having troubles
+- Useful side bars:
+    - Product privacy reviews
+        - Mozzila Foundation: https://www.mozillafoundation.org/en/nothing-personal/
+        - Berkman Center Transparency: https://hub.transparency.berkmancenter.org/
 
 Day 28:
 
