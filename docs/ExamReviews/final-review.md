@@ -205,3 +205,6 @@
    - merge
 4. Files:
    - `.gitignore`
+5. GitHub tools:
+   - Issues
+   - Pull Requests
