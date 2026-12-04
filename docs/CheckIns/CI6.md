@@ -47,7 +47,8 @@ Permissions 0644 for '/home/student/.ssh/lab11key' are too open.
 This private key will be ignored.
 ```
 
-7. Given the `~/.ssh/config` entry below, `ssh ceg-kay` connects, but `ssh kay@54.210.33.12` returns `Permission denied (publickey)`. Why isn't the `config` entry used for the second command?
+7. TODO: word more clearly to state why is system not using config file. Students are asserting why is the "person" like it's a psyc eval.  
+Given the `~/.ssh/config` entry below, `ssh ceg-kay` connects, but `ssh kay@54.210.33.12` returns `Permission denied (publickey)`. Why isn't the `config` entry used for the second command?
 ```
 Host ceg-kay
     HostName 54.210.33.12

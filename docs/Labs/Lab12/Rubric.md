@@ -60,7 +60,8 @@ Your answers should be cleanly presented in your GitHub repository. Citations sh
     - [ ] Submitted to incorrect repository - 0 points
     - [ ] Submitted past due date - 0 points
     - [ ] Submitted non-markdown (incorrect extensions / no use of markdown for formatting) - 0 points
-    - [ ] Submitted some markdown (legible enough for grading), but needs improvement - (-10%)
-    - [ ] Failure to cite resources - (-10%)
-    - [ ] No branches and/or issues were created -  (-10%)
-    - [ ] Only one bulk commit (not multiple commits to reflect lab progress) - (-10%)
+    - [ ] Submitted some markdown (legible enough for grading), but needs improvement - (-4 pts)
+    - [ ] Failure to cite resources - (-4 pts)
+    - [ ] No branches and/or issues were created -  (-8 pts)
+    - [ ] Did not meet requirement for number of branches and/or issues -  (-4 pts)
+    - [ ] Only one bulk commit (not multiple commits to reflect lab progress) - (-4 pts)
